@@ -1,0 +1,408 @@
+:root {
+  color-scheme: light;
+  --ink: #24282d;
+  --muted: #50575f;
+  --link: #234b78;
+  --rule: #d6dce2;
+  --heading-font: "Baskervville", Georgia, serif;
+  --body-font: "Source Sans 3", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 1.25rem;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 1rem/1.6 var(--body-font);
+}
+
+h1, h2, h3, h4, p, ul, dl, dd {
+  margin: 0;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: .17em;
+  text-decoration-thickness: .06em;
+}
+
+a:hover {
+  text-decoration-thickness: .12em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(100% - 3rem, 58rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 2;
+  top: 1rem;
+  left: 1rem;
+  padding: .5rem .85rem;
+  background: #fff;
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .1rem 1.5rem;
+  padding: .8rem 0;
+  border-bottom: 1px solid var(--rule);
+  list-style: none;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding-block: .25rem;
+  color: var(--ink);
+  font-size: .9rem;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(5.5rem, 21vw, 10.5rem);
+  grid-template-areas:
+    "bio portrait"
+    "contact portrait"
+    "motto portrait";
+  align-items: start;
+  gap: .7rem clamp(1rem, 5vw, 3rem);
+  margin-top: clamp(1.7rem, 5vw, 3.4rem);
+}
+
+.profile-copy {
+  grid-area: bio;
+}
+
+.profile h1 {
+  margin-bottom: .7rem;
+  font: 400 clamp(2.15rem, 6vw, 3.3rem)/1.1 var(--heading-font);
+}
+
+.profile-role,
+.profile-university {
+  font-weight: 650;
+}
+
+.profile-school {
+  color: var(--muted);
+}
+
+.profile-contact {
+  grid-area: contact;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.35rem;
+  font-size: .93rem;
+  overflow-wrap: anywhere;
+}
+
+.profile-email strong {
+  margin-right: .3em;
+}
+
+.profile-motto {
+  grid-area: motto;
+  color: var(--muted);
+  font: italic .96rem/1.55 var(--heading-font);
+}
+
+.portrait {
+  grid-area: portrait;
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+
+.section {
+  margin-top: clamp(2rem, 5vw, 3.1rem);
+}
+
+.section h2 {
+  margin-bottom: .9rem;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid var(--rule);
+  font: 400 clamp(1.55rem, 3vw, 1.8rem)/1.2 var(--heading-font);
+}
+
+.section h3,
+.section h4 {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.graduate > p {
+  max-width: 77ch;
+}
+
+.agent-policy {
+  margin-top: .75rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.agent-policy strong {
+  color: var(--ink);
+}
+
+.agent-policy code {
+  color: var(--ink);
+  font-size: .94em;
+}
+
+.about-grid,
+.service-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 1.4rem clamp(1.75rem, 5vw, 3rem);
+}
+
+.service-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+}
+
+.about-grid h3,
+.service-grid h3 {
+  margin-bottom: .65rem;
+}
+
+.research-list,
+.education-list,
+.research-papers,
+.publication-list,
+.talk-list,
+.teaching-list {
+  padding: 0;
+  list-style: none;
+}
+
+.research-list > li + li,
+.education-list > li + li {
+  margin-top: .85rem;
+}
+
+.research-list h4,
+.education-list h4 {
+  font-size: .94rem;
+}
+
+.research-list p,
+.education-list p,
+.service-grid p,
+.review-years dd,
+.courses {
+  color: var(--muted);
+  font-size: .94rem;
+}
+
+.research-papers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem .75rem;
+  margin-top: .15rem;
+  font-size: .87rem;
+}
+
+.research-papers a {
+  white-space: nowrap;
+}
+
+.research-subareas {
+  margin-top: .25rem;
+  font-size: .87rem;
+}
+
+.research-subareas > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem .75rem;
+}
+
+.research-subareas dt {
+  min-width: 5.5rem;
+  color: var(--muted);
+}
+
+.research-subareas .research-papers {
+  margin-top: 0;
+}
+
+.publication-note {
+  margin-bottom: .6rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.publication {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: .25rem 1.1rem;
+  align-items: start;
+  padding-block: .9rem;
+}
+
+.publication + .publication,
+.talk-list li + li,
+.review-years > div + div {
+  border-top: 1px solid var(--rule);
+}
+
+.publication-list,
+.talk-list {
+  margin-top: -.45rem;
+}
+
+.publication-tag {
+  color: var(--muted);
+  font-size: .84rem;
+  white-space: nowrap;
+}
+
+.publication h3 a {
+  text-decoration: none;
+}
+
+.publication h3 a:hover {
+  text-decoration: underline;
+}
+
+.publication-authors,
+.publication-venue {
+  margin-top: .15rem;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.publication-authors b {
+  color: var(--ink);
+}
+
+.publication-venue {
+  font-style: italic;
+}
+
+.talk-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  gap: .15rem 1rem;
+  padding-block: .7rem;
+}
+
+.talk-list h3 {
+  font-size: .94rem;
+  line-height: inherit;
+}
+
+.review-years > div {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: .6rem;
+  padding: .4rem 0;
+}
+
+.review-years > div:first-child {
+  padding-top: 0;
+}
+
+.review-years dt {
+  font-size: .93rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.teaching-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem clamp(1.75rem, 5vw, 3rem);
+}
+
+.teaching-term h3 {
+  margin-bottom: .25rem;
+}
+
+.courses {
+  padding-left: 1.1rem;
+}
+
+.site-footer {
+  margin-top: 2.5rem;
+  padding: .85rem 0 1.75rem;
+  border-top: 1px solid var(--rule);
+  font-size: .875rem;
+}
+
+@media (max-width: 43rem) {
+  .site-nav {
+    column-gap: 1rem;
+  }
+
+  .about-grid,
+  .service-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 34rem) {
+  .container {
+    width: calc(100% - 2rem);
+  }
+
+  .profile {
+    grid-template-areas:
+      "bio portrait"
+      "contact contact"
+      "motto motto";
+  }
+
+  .publication,
+  .talk-list li,
+  .teaching-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  header,
+  .skip-link,
+  .site-footer {
+    display: none;
+  }
+
+  .container {
+    width: 100%;
+  }
+
+  .profile,
+  .publication,
+  .talk-list li,
+  .teaching-term {
+    break-inside: avoid;
+  }
+}
